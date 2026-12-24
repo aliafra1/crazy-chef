@@ -1,45 +1,17 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#20152f"><meta name="description" content="Crazy Chef - بازی مدیریت رستوران و آشپزی">
-  <title>Crazy Chef | سرآشپز دیوونه</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17132b"><title>Crazy Chef 3D | سرآشپز دیوونه</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 15%,#40345d,#17132b 70%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}.app{max-width:1180px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:1000;letter-spacing:2px;font-size:22px}.brand span{display:block;color:#ffca66;font-size:12px;letter-spacing:0;margin-top:4px}.stats{display:flex;gap:10px}.pill{background:#ffffff17;border:1px solid #ffffff25;border-radius:16px;padding:10px 15px;font-weight:bold}.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0 12px}.hero h1{font-size:clamp(25px,4vw,42px);margin:0 0 8px}.hero p{color:#d2c9e6;margin:0;line-height:1.8}.tag{color:#ffcf74;font-size:12px;font-weight:bold}.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#ffb84d,#ff7c42);color:#321b26;box-shadow:0 6px 0 #a94c37;white-space:nowrap}.btn:disabled{opacity:.4;cursor:not-allowed}.stage{position:relative;height:min(63vh,590px);min-height:360px;background:linear-gradient(180deg,#8fc7d2 0%,#b5d8c6 56%,#718c7d 100%);border:7px solid #fff3;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px #08061180}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}.orders{display:flex;gap:8px;flex-wrap:wrap}.order{background:#fff;color:#34243d;border-radius:14px;padding:10px 14px;font-weight:bold;box-shadow:0 4px 0 #b8a9c5}.order.active{outline:3px solid #ffbd52}.order small{display:block;color:#776b7e;font-weight:normal;margin-top:4px}.hint{color:#e4dff0;font-size:13px;margin:12px 2px}.actions{display:flex;gap:9px;flex-wrap:wrap}.secondary{background:#fff;color:#392a48;box-shadow:0 5px 0 #b4a9bd}.footer{text-align:center;color:#8e83a6;font-size:11px;margin:18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20172e;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 30px #0008;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}@media(max-width:650px){.app{padding:12px}.hero{align-items:flex-start;flex-direction:column}.hero .btn{width:100%}.stage{height:55vh;min-height:340px}.brand{font-size:18px}.pill{padding:9px 10px;font-size:13px}}
+</style>
 </head>
-<body>
-  <main class="app">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Crazy Chef"><span class="brand-icon">🍳</span><span><b>CRAZY CHEF</b><small>رستوران شلوغ شهر</small></span></a>
-      <div class="wallet"><span>⭐ <b id="score">۰</b></span><span>🪙 <b id="coins">۰</b></span></div>
-    </header>
-
-    <section id="welcome" class="welcome">
-      <div class="welcome-copy"><span class="tag">بازی آشپزی و مدیریت رستوران</span><h1>آشپزخونه رو<br><em>منفجر کن!</em></h1>
-        <p>سفارش بگیر، مواد رو آماده کن، غذاهای خوشمزه بپز و رستورانت رو به بهترین جای شهر تبدیل کن.</p>
-        <button id="startBtn" class="btn btn-primary btn-large">شروع شیفت <span>←</span></button>
-        <div class="welcome-facts"><span>⏱️ ۹۰ ثانیه</span><span>🍔 ۵ غذای خوشمزه</span><span>🏆 رکورد بساز</span></div>
-      </div>
-      <div class="welcome-art"><div class="sunburst"></div><div class="food-float f1">🍕</div><div class="food-float f2">🍔</div><div class="food-float f3">🥤</div><div class="chef">👨‍🍳</div><div class="art-caption">سرآشپز شماره یک شهر!</div></div>
-    </section>
-
-    <section id="game" class="game hidden">
-      <div class="shiftbar"><div><small>شیفت ناهار</small><strong>وقتشه بدرخشی!</strong></div><div class="clock"><span>⏱️</span><b id="timer">۹۰</b><small>ثانیه</small></div><div class="time-track"><i id="timebar"></i></div></div>
-      <div class="main-grid">
-        <section class="panel orders-panel"><div class="section-head"><div><small>مشتری‌های گرسنه</small><h2>سفارش‌ها <span id="orderCount">۳</span></h2></div><span class="head-icon">📋</span></div><div id="orders" class="orders"></div><p class="tiny-note">روی کارت مشتری بزن تا سفارشش رو آماده کنی.</p></section>
-        <section class="panel kitchen-panel">
-          <div class="section-head"><div><small>ایستگاه آماده‌سازی</small><h2>آشپزخونه من</h2></div><span class="head-icon">👨‍🍳</span></div>
-          <div class="kitchen-scene"><div class="station fridge"><span>🧊</span><b>یخچال</b></div><div class="station stove"><span>🔥</span><b>اجاق گاز</b></div><div class="station pass"><span>🍽️</span><b>پیشخوان</b></div><div class="scene-chef">👨‍🍳</div></div>
-          <div class="recipe-title"><div><small>سفارش انتخاب‌شده</small><h3 id="dishName">اول یه مشتری انتخاب کن</h3></div><div id="dishEmoji" class="dish-emoji">🍳</div></div>
-          <p id="hint" class="hint">برای شروع، یکی از سفارش‌های سمت راست رو انتخاب کن.</p>
-          <div id="ingredients" class="ingredients"></div>
-          <div id="cookProgress" class="cook-progress hidden"><div class="cook-label"><span id="cookLabel">در حال پخت...</span><b id="cookPercent">۰٪</b></div><div class="progress-track"><i id="cookBar"></i></div></div>
-          <div class="action-row"><button id="cookBtn" class="btn btn-primary" disabled>🔥 شروع پخت</button><button id="serveBtn" class="btn btn-green" disabled>🍽️ تحویل غذا</button></div>
-        </section>
-      </div>
-      <section class="bottom-strip"><div>💡 <b>نکته سرآشپز:</b> هرچی سریع‌تر غذا رو تحویل بدی، انعام بیشتری می‌گیری!</div><button id="upgradeBtn" class="btn btn-dark">⚡ ارتقای آشپزخونه <span id="upgradeCost">۶۰</span> 🪙</button></section>
-    </section>
-    <footer>MADE WITH ❤️ · CRAZY CHEF</footer>
-  </main>
-  <div id="overlay" class="overlay hidden"><div class="result-card"><div id="resultIcon" class="result-icon">🏆</div><span class="tag">پایان شیفت</span><h2 id="resultTitle">آفرین سرآشپز!</h2><p id="finalText"></p><div class="result-stats"><div><b id="finalScore">۰</b><small>امتیاز</small></div><div><b id="finalCoins">۰</b><small>سکه</small></div><div><b id="finalServed">۰</b><small>سفارش موفق</small></div></div><button id="restartBtn" class="btn btn-primary btn-large">یه شیفت دیگه! ↻</button></div></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="game.js"></script>
-</body></html>
+<body><main class="app">
+<header class="top"><div class="brand">🍳 CRAZY CHEF<span>نسخه سه‌بعدی · رستوران شلوغ شهر</span></div><div class="stats"><div class="pill">⭐ <b id="score">۰</b></div><div class="pill">🪙 <b id="coins">۰</b></div></div></header>
+<section class="hero"><div><div class="tag">آشپزخونه‌ات رو از هر زاویه ببین!</div><h1>به دنیای سه‌بعدی Crazy Chef خوش اومدی</h1><p>مواد اولیه رو انتخاب کن، غذا رو بپز و سفارش مشتری رو تحویل بده.</p></div><button class="btn" id="start">شروع شیفت ۹۰ ثانیه‌ای ←</button></section>
+<div class="stage" id="stage" aria-label="محیط سه‌بعدی آشپزخانه"></div>
+<section class="hud"><div class="orders" id="orders"><div class="order active">🍔 برگر<small>نان · گوشت · پنیر</small></div><div class="order">🍕 پیتزا<small>خمیر · پنیر · گوجه</small></div><div class="order">🥗 سالاد<small>کاهو · گوجه · خیار</small></div></div><div class="actions"><button class="btn secondary" id="prep">🥬 آماده‌سازی مواد</button><button class="btn" id="cook">🔥 پخت غذا</button><button class="btn secondary" id="serve">🍽️ تحویل سفارش</button></div></section>
+<p class="hint" id="hint">🖱️ با ماوس صحنه را بچرخان و با اسکرول زوم کن. در موبایل با انگشت حرکت بده.</p>
+<footer class="footer">CRAZY CHEF 3D · ساخته‌شده با Three.js</footer></main><div class="toast" id="toast"></div>
+<script type="module" src="scene.js"></script></body></html>
