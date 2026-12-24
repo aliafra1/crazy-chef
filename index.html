@@ -1,35 +1,45 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#20152f">
-  <meta name="description" content="Crazy Chef - بازی آشپزی سریع و سرگرم‌کننده">
-  <title>Crazy Chef | سرآشپز دیوونه</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#20152f"><meta name="description" content="Crazy Chef - بازی مدیریت رستوران و آشپزی">
+  <title>Crazy Chef | سرآشپز دیوونه</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-shell">
+  <main class="app">
     <header class="topbar">
-      <div><span class="logo">🍳</span><div><h1>Crazy Chef</h1><small>سرآشپز دیوونه</small></div></div>
-      <div class="stats"><span>🪙 <b id="coins">0</b></span><span>⭐ <b id="score">0</b></span></div>
+      <a class="brand" href="#" aria-label="Crazy Chef"><span class="brand-icon">🍳</span><span><b>CRAZY CHEF</b><small>رستوران شلوغ شهر</small></span></a>
+      <div class="wallet"><span>⭐ <b id="score">۰</b></span><span>🪙 <b id="coins">۰</b></span></div>
     </header>
-    <section class="hero">
-      <div><p class="eyebrow">رستوران شلوغ شده!</p><h2>سفارش‌ها رو آماده کن</h2><p>مواد رو انتخاب کن، غذا رو بپز و قبل از تموم شدن وقت تحویل بده.</p></div>
-      <div class="chef-art">👨‍🍳</div>
+
+    <section id="welcome" class="welcome">
+      <div class="welcome-copy"><span class="tag">بازی آشپزی و مدیریت رستوران</span><h1>آشپزخونه رو<br><em>منفجر کن!</em></h1>
+        <p>سفارش بگیر، مواد رو آماده کن، غذاهای خوشمزه بپز و رستورانت رو به بهترین جای شهر تبدیل کن.</p>
+        <button id="startBtn" class="btn btn-primary btn-large">شروع شیفت <span>←</span></button>
+        <div class="welcome-facts"><span>⏱️ ۹۰ ثانیه</span><span>🍔 ۵ غذای خوشمزه</span><span>🏆 رکورد بساز</span></div>
+      </div>
+      <div class="welcome-art"><div class="sunburst"></div><div class="food-float f1">🍕</div><div class="food-float f2">🍔</div><div class="food-float f3">🥤</div><div class="chef">👨‍🍳</div><div class="art-caption">سرآشپز شماره یک شهر!</div></div>
     </section>
-    <section class="hud"><div>⏱ زمان باقی‌مانده <strong id="timer">۶۰</strong> ثانیه</div><div class="progress"><span id="timebar"></span></div></section>
-    <section class="orders-section"><h3>📋 سفارش مشتری‌ها</h3><div id="orders" class="orders"></div></section>
-    <section class="kitchen">
-      <h3>👩‍🍳 میز آشپزخانه</h3>
-      <div class="counter"><div class="station">🧊<span>یخچال</span></div><div class="station">🔥<span>اجاق</span></div><div class="station">🍽️<span>پیشخوان</span></div></div>
-      <p class="hint" id="hint">اول یک سفارش رو انتخاب کن.</p>
-      <div id="ingredients" class="ingredients"></div>
-      <div class="actions"><button id="cookBtn" class="primary" disabled>🔥 پخت غذا</button><button id="serveBtn" disabled>🍽️ تحویل سفارش</button></div>
+
+    <section id="game" class="game hidden">
+      <div class="shiftbar"><div><small>شیفت ناهار</small><strong>وقتشه بدرخشی!</strong></div><div class="clock"><span>⏱️</span><b id="timer">۹۰</b><small>ثانیه</small></div><div class="time-track"><i id="timebar"></i></div></div>
+      <div class="main-grid">
+        <section class="panel orders-panel"><div class="section-head"><div><small>مشتری‌های گرسنه</small><h2>سفارش‌ها <span id="orderCount">۳</span></h2></div><span class="head-icon">📋</span></div><div id="orders" class="orders"></div><p class="tiny-note">روی کارت مشتری بزن تا سفارشش رو آماده کنی.</p></section>
+        <section class="panel kitchen-panel">
+          <div class="section-head"><div><small>ایستگاه آماده‌سازی</small><h2>آشپزخونه من</h2></div><span class="head-icon">👨‍🍳</span></div>
+          <div class="kitchen-scene"><div class="station fridge"><span>🧊</span><b>یخچال</b></div><div class="station stove"><span>🔥</span><b>اجاق گاز</b></div><div class="station pass"><span>🍽️</span><b>پیشخوان</b></div><div class="scene-chef">👨‍🍳</div></div>
+          <div class="recipe-title"><div><small>سفارش انتخاب‌شده</small><h3 id="dishName">اول یه مشتری انتخاب کن</h3></div><div id="dishEmoji" class="dish-emoji">🍳</div></div>
+          <p id="hint" class="hint">برای شروع، یکی از سفارش‌های سمت راست رو انتخاب کن.</p>
+          <div id="ingredients" class="ingredients"></div>
+          <div id="cookProgress" class="cook-progress hidden"><div class="cook-label"><span id="cookLabel">در حال پخت...</span><b id="cookPercent">۰٪</b></div><div class="progress-track"><i id="cookBar"></i></div></div>
+          <div class="action-row"><button id="cookBtn" class="btn btn-primary" disabled>🔥 شروع پخت</button><button id="serveBtn" class="btn btn-green" disabled>🍽️ تحویل غذا</button></div>
+        </section>
+      </div>
+      <section class="bottom-strip"><div>💡 <b>نکته سرآشپز:</b> هرچی سریع‌تر غذا رو تحویل بدی، انعام بیشتری می‌گیری!</div><button id="upgradeBtn" class="btn btn-dark">⚡ ارتقای آشپزخونه <span id="upgradeCost">۶۰</span> 🪙</button></section>
     </section>
-    <footer>هرچه سریع‌تر سرو کنی، انعام بیشتری می‌گیری! 💛</footer>
+    <footer>MADE WITH ❤️ · CRAZY CHEF</footer>
   </main>
-  <div id="overlay" class="overlay hidden"><div class="modal"><div class="big">🏆</div><h2>پایان شیفت!</h2><p id="finalText"></p><button id="restartBtn" class="primary">دوباره بازی کن</button></div></div>
+  <div id="overlay" class="overlay hidden"><div class="result-card"><div id="resultIcon" class="result-icon">🏆</div><span class="tag">پایان شیفت</span><h2 id="resultTitle">آفرین سرآشپز!</h2><p id="finalText"></p><div class="result-stats"><div><b id="finalScore">۰</b><small>امتیاز</small></div><div><b id="finalCoins">۰</b><small>سکه</small></div><div><b id="finalServed">۰</b><small>سفارش موفق</small></div></div><button id="restartBtn" class="btn btn-primary btn-large">یه شیفت دیگه! ↻</button></div></div>
+  <div id="toast" class="toast" role="status"></div>
   <script src="game.js"></script>
-</body>
-</html>
+</body></html>
