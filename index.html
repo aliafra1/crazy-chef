@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#20152f">
+  <meta name="description" content="Crazy Chef - بازی آشپزی سریع و سرگرم‌کننده">
+  <title>Crazy Chef | سرآشپز دیوونه</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div><span class="logo">🍳</span><div><h1>Crazy Chef</h1><small>سرآشپز دیوونه</small></div></div>
+      <div class="stats"><span>🪙 <b id="coins">0</b></span><span>⭐ <b id="score">0</b></span></div>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">رستوران شلوغ شده!</p><h2>سفارش‌ها رو آماده کن</h2><p>مواد رو انتخاب کن، غذا رو بپز و قبل از تموم شدن وقت تحویل بده.</p></div>
+      <div class="chef-art">👨‍🍳</div>
+    </section>
+    <section class="hud"><div>⏱ زمان باقی‌مانده <strong id="timer">۶۰</strong> ثانیه</div><div class="progress"><span id="timebar"></span></div></section>
+    <section class="orders-section"><h3>📋 سفارش مشتری‌ها</h3><div id="orders" class="orders"></div></section>
+    <section class="kitchen">
+      <h3>👩‍🍳 میز آشپزخانه</h3>
+      <div class="counter"><div class="station">🧊<span>یخچال</span></div><div class="station">🔥<span>اجاق</span></div><div class="station">🍽️<span>پیشخوان</span></div></div>
+      <p class="hint" id="hint">اول یک سفارش رو انتخاب کن.</p>
+      <div id="ingredients" class="ingredients"></div>
+      <div class="actions"><button id="cookBtn" class="primary" disabled>🔥 پخت غذا</button><button id="serveBtn" disabled>🍽️ تحویل سفارش</button></div>
+    </section>
+    <footer>هرچه سریع‌تر سرو کنی، انعام بیشتری می‌گیری! 💛</footer>
+  </main>
+  <div id="overlay" class="overlay hidden"><div class="modal"><div class="big">🏆</div><h2>پایان شیفت!</h2><p id="finalText"></p><button id="restartBtn" class="primary">دوباره بازی کن</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
